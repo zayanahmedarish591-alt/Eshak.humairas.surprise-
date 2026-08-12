@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#061b16">
+
+<title>A Special Surprise | Eshak & Humaira</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:Georgia,"Times New Roman",serif;
+    background:#061b16;
+    color:#fff;
+    overflow-x:hidden;
+}
+
+body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    background:
+    radial-gradient(circle at 20% 20%,rgba(255,215,100,.10),transparent 28%),
+    radial-gradient(circle at 80% 75%,rgba(30,170,120,.10),transparent 30%);
+    pointer-events:none;
+    z-index:-2;
+}
+
+/* STARS */
+
+.stars{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:-1;
+}
+
+.star{
+    position:absolute;
+    width:3px;
+    height:3px;
+    background:#fff3b0;
+    border-radius:50%;
+    box-shadow:0 0 8px #fff3b0;
+    animation:twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle{
+    from{
+        opacity:.2;
+        transform:scale(.6);
+    }
+    to{
+        opacity:1;
+        transform:scale(1.4);
+    }
+}
+
+/* MOON */
+
+.moon{
+    position:absolute;
+    width:95px;
+    height:95px;
+    background:#fff4c7;
+    border-radius:50%;
+    top:55px;
+    right:45px;
+    box-shadow:
+    0 0 20px rgba(255,235,160,.35),
+    0 0 60px rgba(255,235,160,.15);
+}
+
+.moon::after{
+    content:"";
+    position:absolute;
+    width:95px;
+    height:95px;
+    background:#061b16;
+    border-radius:50%;
+    left:30px;
+    top:-13px;
+}
+
+/* HERO */
+
+.hero{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:30px 20px;
+    position:relative;
+    overflow:hidden;
+}
+
+.hero-content{
+    width:100%;
+    max-width:800px;
+    position:relative;
+    z-index:2;
+}
+
+.small-title{
+    color:#e6c66b;
+    letter-spacing:4px;
+    font-size:14px;
+    margin-bottom:22px;
+    text-transform:uppercase;
+}
+
+.hero h1{
+    font-size:clamp(42px,10vw,82px);
+    line-height:1.05;
+    color:#f6df91;
+    margin-bottom:20px;
+    text-shadow:0 0 20px rgba(246,223,145,.2);
+}
+
+.hero h2{
+    font-size:clamp(20px,5vw,30px);
+    font-weight:normal;
+    color:#dcefe5;
+    margin-bottom:18px;
+}
+
+.hero p{
+    color:#a9c9bd;
+    font-family:Arial,sans-serif;
+    line-height:1.8;
+    max-width:620px;
+    margin:auto;
+}
+
+.open-btn{
+    margin-top:35px;
+    padding:16px 35px;
+    border:none;
+    border-radius:50px;
+    background:linear-gradient(135deg,#b9933c,#f1d77d);
+    color:#082018;
+    font-weight:bold;
+    font-size:16px;
+    cursor:pointer;
+    box-shadow:0 10px 35px rgba(220,190,90,.25);
+    transition:.3s;
+}
+
+.open-btn:hover{
+    transform:translateY(-4px) scale(1.03);
+}
+
+/* MUSIC */
+
+.music-control{
+    position:fixed;
+    top:20px;
+    left:20px;
+    z-index:999;
+    display:none;
+}
+
+.music-btn{
+    width:48px;
+    height:48px;
+    border-radius:50%;
+    border:1px solid rgba(240,215,125,.5);
+    background:rgba(6,27,22,.85);
+    color:#f3d77f;
+    font-size:20px;
+    cursor:pointer;
+    box-shadow:0 5px 20px rgba(0,0,0,.3);
+}
+
+/* SURPRISE */
+
+#surprise{
+    display:none;
+    position:relative;
+    z-index:2;
+}
+
+.section{
+    max-width:1050px;
+    margin:auto;
+    padding:85px 20px;
+    text-align:center;
+}
+
+.section-title{
+    color:#f3d77f;
+    font-size:clamp(30px,6vw,48px);
+    margin-bottom:14px;
+}
+
+.section-subtitle{
+    color:#9fc2b4;
+    font-family:Arial,sans-serif;
+    margin-bottom:45px;
+}
+
+/* MESSAGE */
+
+.message-box{
+    max-width:780px;
+    margin:auto;
+    background:rgba(255,255,255,.045);
+    border:1px solid rgba(230,200,105,.23);
+    border-radius:28px;
+    padding:40px 28px;
+    backdrop-filter:blur(10px);
+    box-shadow:0 20px 50px rgba(0,0,0,.15);
+}
+
+.message-icon{
+    font-size:48px;
+    margin-bottom:20px;
+}
+
+.message-text{
+    color:#d9ebe4;
+    font-size:19px;
+    line-height:1.9;
+}
+
+.typing{
+    min-height:120px;
+}
+
+/* STUDENTS */
+
+.students{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:30px;
+}
+
+.student-card{
+    background:rgba(255,255,255,.055);
+    border:1px solid rgba(230,200,105,.25);
+    border-radius:28px;
+    padding:25px;
+    backdrop-filter:blur(10px);
+    box-shadow:0 20px 50px rgba(0,0,0,.2);
+    transition:.4s;
+}
+
+.student-card:hover{
+    transform:translateY(-8px);
+    border-color:#d9bd62;
+}
+
+.student-photo{
+    width:100%;
+    max-width:330px;
+    height:380px;
+    object-fit:cover;
+    border-radius:22px;
+    display:block;
+    margin:0 auto 25px;
+    border:3px solid rgba(231,207,117,.5);
+    box-shadow:0 15px 40px rgba(0,0,0,.3);
+}
+
+.student-name{
+    color:#f2d77e;
+    font-size:30px;
+    margin-bottom:8px;
+}
+
+.student-role{
+    color:#b6d3c8;
+    font-family:Arial,sans-serif;
+    font-size:14px;
+}
+
+/* WISH CARDS */
+
+.wishes{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+}
+
+.wish-card{
+    padding:30px 20px;
+    border-radius:22px;
+    background:rgba(255,255,255,.045);
+    border:1px solid rgba(255,255,255,.08);
+    transition:.3s;
+}
+
+.wish-card:hover{
+    transform:translateY(-6px);
+    border-color:rgba(230,200,105,.35);
+}
+
+.wish-icon{
+    font-size:40px;
+    margin-bottom:15px;
+}
+
+.wish-card h3{
+    color:#f1d57c;
+    margin-bottom:10px;
+    font-size:21px;
+}
+
+.wish-card p{
+    color:#a9c8bc;
+    font-family:Arial,sans-serif;
+    line-height:1.7;
+    font-size:14px;
+}
+
+/* FINAL */
+
+.final{
+    min-height:70vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+}
+
+.final-box{
+    max-width:750px;
+    padding:45px 25px;
+}
+
+.final h2{
+    color:#f5dc86;
+    font-size:clamp(32px,7vw,55px);
+    margin-bottom:25px;
+}
+
+.final p{
+    color:#d3e7df;
+    font-size:18px;
+    line-height:2;
+}
+
+.signature{
+    margin-top:35px;
+    color:#e6ca6e;
+    font-style:italic;
+    font-size:20px;
+}
+
+/* FOOTER */
+
+footer{
+    text-align:center;
+    padding:40px 15px;
+    color:#769b8d;
+    font-family:Arial,sans-serif;
+    font-size:12px;
+    border-top:1px solid rgba(255,255,255,.05);
+}
+
+.creator{
+    color:#e6ca6e;
+    font-size:15px;
+    letter-spacing:1px;
+    line-height:1.8;
+}
+
+/* ANIMATION */
+
+.fade{
+    animation:fadeUp 1s ease forwards;
+}
+
+@keyframes fadeUp{
+    from{
+        opacity:0;
+        transform:translateY(30px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* PARTICLES */
+
+.particle{
+    position:fixed;
+    bottom:-20px;
+    font-size:18px;
+    opacity:.7;
+    animation:floatUp linear forwards;
+    pointer-events:none;
+    z-index:1000;
+}
+
+@keyframes floatUp{
+    to{
+        transform:translateY(-110vh) rotate(360deg);
+        opacity:0;
+    }
+}
+
+/* MOBILE */
+
+@media(max-width:700px){
+
+    .moon{
+        width:65px;
+        height:65px;
+        right:20px;
+        top:25px;
+    }
+
+    .moon::after{
+        width:65px;
+        height:65px;
+        left:20px;
+        top:-8px;
+    }
+
+    .students{
+        grid-template-columns:1fr;
+    }
+
+    .wishes{
+        grid-template-columns:1fr;
+    }
+
+    .student-photo{
+        height:360px;
+    }
+
+    .section{
+        padding:65px 17px;
+    }
+
+    .message-box{
+        padding:30px 20px;
+    }
+
+    .message-text{
+        font-size:17px;
+    }
+
+    .hero p{
+        font-size:14px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- STARS -->
+<div class="stars" id="stars"></div>
+
+
+<!-- MUSIC FILE -->
+
+<audio id="islamicMusic" loop preload="auto">
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+
+<!-- MUSIC BUTTON -->
+
+<div class="music-control" id="musicControl">
+
+    <button
+        class="music-btn"
+        id="musicBtn"
+        onclick="toggleMusic()">
+        🔊
+    </button>
+
+</div>
+
+
+<!-- HERO -->
+
+<section class="hero">
+
+    <div class="moon"></div>
+
+    <div class="hero-content">
+
+        <div class="small-title">
+            A Little Surprise
+        </div>
+
+        <h1>
+            Assalamu Alaikum
+        </h1>
+
+        <h2>
+            For Two Very Special Quran Students
+        </h2>
+
+        <p>
+            Sometimes a small surprise can carry
+            a very big prayer.
+            This little page was made with love,
+            respect and lots of duas.
+        </p>
+
+        <button
+            class="open-btn"
+            onclick="openSurprise()">
+
+            ✨ Open Your Surprise ✨
+
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- SURPRISE -->
+
+<main id="surprise">
+
+
+<!-- INTRO -->
+
+<section class="section fade">
+
+    <h2 class="section-title">
+        A Special Surprise
+    </h2>
+
+    <p class="section-subtitle">
+        Made especially for Eshak & Humaira
+    </p>
+
+    <div class="message-box">
+
+        <div class="message-icon">
+            📖
+        </div>
+
+        <div
+            class="message-text typing"
+            id="typingText">
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- STUDENTS -->
+
+<section class="section">
+
+    <h2 class="section-title">
+        Meet My Students
+    </h2>
+
+    <p class="section-subtitle">
+        Two beautiful souls on their Quran learning journey
+    </p>
+
+    <div class="students">
+
+        <!-- ESHAK -->
+
+        <div class="student-card fade">
+
+            <img
+                src="eshak.png"
+                alt="Eshak Sardar"
+                class="student-photo">
+
+            <div class="student-name">
+                Eshak Sardar
+            </div>
+
+            <div class="student-role">
+                My Little Quran Student 📖
+            </div>
+
+        </div>
+
+
+        <!-- HUMAIRA -->
+
+        <div class="student-card fade">
+
+            <img
+                src="humaira.png"
+                alt="Humaira Jannat"
+                class="student-photo">
+
+            <div class="student-name">
+                Humaira Jannat
+            </div>
+
+            <div class="student-role">
+                My Dear Quran Student 📖
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- JOURNEY -->
+
+<section class="section">
+
+    <h2 class="section-title">
+        Your Quran Journey
+    </h2>
+
+    <p class="section-subtitle">
+        Keep going, keep learning, keep growing.
+    </p>
+
+    <div class="wishes">
+
+        <div class="wish-card">
+
+            <div class="wish-icon">
+                📚
+            </div>
+
+            <h3>
+                Keep Learning
+            </h3>
+
+            <p>
+                Every letter you learn from
+                the Quran is a beautiful step
+                toward something greater.
+            </p>
+
+        </div>
+
+
+        <div class="wish-card">
+
+            <div class="wish-icon">
+                🌙
+            </div>
+
+            <h3>
+                Keep Growing
+            </h3>
+
+            <p>
+                May your hearts always stay
+                connected with the beautiful
+                light of the Quran.
+            </p>
+
+        </div>
+
+
+        <div class="wish-card">
+
+            <div class="wish-icon">
+                🤲
+            </div>
+
+            <h3>
+                Keep Making Dua
+            </h3>
+
+            <p>
+                May Allah increase you in
+                knowledge, wisdom, faith
+                and good character.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- TEACHER MESSAGE -->
+
+<section class="section">
+
+    <h2 class="section-title">
+        A Message From Your Teacher
+    </h2>
+
+    <div class="message-box">
+
+        <div class="message-icon">
+            💚
+        </div>
+
+        <p class="message-text">
+
+            Dear Eshak and Humaira,
+
+            <br><br>
+
+            You are not just students who come
+            to learn. You are a beautiful part
+            of my Quran teaching journey.
+
+            <br><br>
+
+            I pray that Allah makes the Quran
+            the light of your hearts, the guide
+            of your lives, and a source of peace
+            for you always.
+
+            <br><br>
+
+            Keep learning with patience.
+            Keep reading with love.
+            Keep your hearts close to Allah.
+
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- FINAL -->
+
+<section class="final">
+
+    <div class="final-box">
+
+        <div class="message-icon">
+            🌙✨📖
+        </div>
+
+        <h2>
+            May Allah Bless You Both
+        </h2>
+
+        <p>
+
+            May Allah protect you,
+            increase your knowledge,
+            strengthen your faith,
+            and make you among those
+            who love and live by the Quran.
+
+            <br><br>
+
+            Keep Learning Quran.<br>
+            Keep Smiling.<br>
+            Keep Making Your Teacher Proud. ❤️
+
+        </p>
+
+        <div class="signature">
+
+            With lots of duas,<br>
+            Your Quran Teacher 🤲
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    Made with ❤️ & Duas
+
+    <br><br>
+
+    Eshak Sardar & Humaira Jannat
+
+    <br><br>
+
+    <span class="creator">
+
+        Created by Your Teacher
+        <br>
+        <strong>Humayes Ahmed</strong>
+
+    </span>
+
+</footer>
+
+
+</main>
+
+
+<script>
+
+/* CREATE STARS */
+
+const stars =
+document.getElementById("stars");
+
+for(let i=0;i<90;i++){
+
+    const star =
+    document.createElement("div");
+
+    star.className="star";
+
+    star.style.left =
+    Math.random()*100+"%";
+
+    star.style.top =
+    Math.random()*100+"%";
+
+    star.style.animationDelay =
+    Math.random()*2+"s";
+
+    star.style.opacity =
+    Math.random();
+
+    stars.appendChild(star);
+}
+
+
+/* MUSIC */
+
+const music =
+document.getElementById("islamicMusic");
+
+const musicBtn =
+document.getElementById("musicBtn");
+
+let musicPlaying=false;
+
+
+/* OPEN SURPRISE */
+
+function openSurprise(){
+
+    const surprise =
+    document.getElementById("surprise");
+
+    surprise.style.display="block";
+
+
+    document.getElementById(
+        "musicControl"
+    ).style.display="block";
+
+
+    /* Start music after button tap */
+
+    music.volume=0.35;
+
+    music.play()
+    .then(()=>{
+
+        musicPlaying=true;
+
+        musicBtn.innerHTML="🔊";
+
+    })
+    .catch(()=>{
+
+        musicPlaying=false;
+
+        musicBtn.innerHTML="🔇";
+
+    });
+
+
+    setTimeout(()=>{
+
+        surprise.scrollIntoView({
+            behavior:"smooth"
+        });
+
+    },100);
+
+
+    typeMessage();
+
+    createParticles();
+
+}
+
+
+/* MUSIC ON/OFF */
+
+function toggleMusic(){
+
+    if(musicPlaying){
+
+        music.pause();
+
+        musicPlaying=false;
+
+        musicBtn.innerHTML="🔇";
+
+    }
+
+    else{
+
+        music.play()
+        .then(()=>{
+
+            musicPlaying=true;
+
+            musicBtn.innerHTML="🔊";
+
+        })
+        .catch(()=>{
+
+            alert(
+                "Please tap the music button again."
+            );
+
+        });
+
+    }
+
+}
+
+
+/* TYPING MESSAGE */
+
+const message =
+"Dear Eshak & Humaira, this little surprise was created especially for you. You are learning something truly beautiful — the words of the Quran. May Allah make your journey easy, fill your hearts with Noor, and bless you with knowledge, good character and happiness. Keep learning, keep smiling and never stop making beautiful progress.";
+
+let index=0;
+
+let typingStarted=false;
+
+
+function typeMessage(){
+
+    if(typingStarted){
+        return;
+    }
+
+    typingStarted=true;
+
+    const element =
+    document.getElementById(
+        "typingText"
+    );
+
+    element.innerHTML="";
+
+    index=0;
+
+
+    function write(){
+
+        if(index<message.length){
+
+            element.innerHTML +=
+            message.charAt(index);
+
+            index++;
+
+            setTimeout(
+                write,
+                28
+            );
+
+        }
+
+    }
+
+    write();
+
+}
+
+
+/* FLOATING PARTICLES */
+
+function createParticles(){
+
+    const symbols=[
+        "✨",
+        "🌙",
+        "⭐",
+        "💚",
+        "📖"
+    ];
+
+
+    setInterval(()=>{
+
+        const particle =
+        document.createElement("div");
+
+        particle.className="particle";
+
+        particle.innerHTML =
+        symbols[
+            Math.floor(
+                Math.random()*symbols.length
+            )
+        ];
+
+        particle.style.left =
+        Math.random()*100+"%";
+
+        particle.style.animationDuration =
+        (5+Math.random()*5)+"s";
+
+        document.body.appendChild(
+            particle
+        );
+
+
+        setTimeout(()=>{
+
+            particle.remove();
+
+        },10000);
+
+    },1200);
+
+}
+
+</script>
+
+</body>
+      </html>
